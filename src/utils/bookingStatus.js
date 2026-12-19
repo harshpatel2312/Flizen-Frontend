@@ -15,6 +15,9 @@ export const STATUS = {
   REFUNDED:         'refunded',
 };
 
+// failure_reason set by the backend when a submitted payment isn't confirmed in time.
+export const PAYMENT_TIMEOUT_REASON = 'payment_confirmation_timeout';
+
 /** True while the server is still resolving payment or the flight booking. */
 export function isProcessingStatus(booking) {
   if (!booking) return false;
@@ -78,6 +81,14 @@ export function displayFor(booking) {
     };
   }
   if (s === STATUS.CANCELED) {
+    if (booking?.failure_reason === PAYMENT_TIMEOUT_REASON) {
+      return {
+        label:       'Payment failed',
+        tone:        'red',
+        headline:    'Payment timed out',
+        description: 'We couldn\u2019t confirm your payment in time, so this booking was cancelled. If any amount was deducted, it is refunded automatically.',
+      };
+    }
     return {
       label:       'Cancelled',
       tone:        'red',
