@@ -144,7 +144,7 @@ Raw Firebase error codes are mapped to user-friendly messages in `authService.js
 3. **Passengers:** name, date of birth, gender, nationality, passport details when required, and contact email + phone. The primary traveller is pre-filled from the saved profile.
 4. **Seats:** pick seats on `/seats` or skip to checkout.
 5. **Checkout:** `POST /api/bookings/draft` creates the booking (server-side price), then `/payment/:bookingId` mounts Stripe Elements against `POST /api/payments/intents`.
-6. **Result:** Stripe redirects to `/payment/:bookingId/processing`, which polls `GET /api/bookings/:id` every 2.5 s until the status settles.
+6. **Result:** Stripe redirects to `/payment/:bookingId/processing`, which polls `GET /api/bookings/:id` every 2.5 s until the status settles. Each poll also has the backend check Stripe directly, so the page completes even if the webhook is missed. A payment or airline booking that isn't confirmed within the backend timeout (default 5 minutes) fails, and any charge is refunded. The page shows "Payment timed out" or "Refund in progress".
 
 ### Booking result page
 

@@ -26,7 +26,9 @@ import {
 } from '../utils/bookingStatus';
 
 const POLL_INTERVAL_MS = 2500;
-const MAX_POLL_ATTEMPTS = 60; // ~2.5 minutes
+// ~6 minutes: outlasts the backend's booking timeout (BOOKING_CONFIRMATION_TIMEOUT_SECONDS,
+// default 5 minutes), after which every booking settles as confirmed, failed, or refunded.
+const MAX_POLL_ATTEMPTS = 150;
 
 // Static class names so Tailwind can detect them.
 const SUMMARY_COLS = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3' };

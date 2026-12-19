@@ -36,7 +36,13 @@ export default function Navbar() {
   return (
     <nav className="flex justify-between items-center px-8 h-20 w-full bg-black/90 backdrop-blur-md sticky top-0 z-50 border-b border-zinc-800/50 font-body-md antialiased">
       <div className="flex items-center gap-container-margin">
-        <span className="text-2xl font-bold tracking-tighter text-white">Flizen</span>
+        <Link
+          to="/dashboard"
+          aria-label="Flizen home"
+          className="text-2xl font-bold tracking-tighter text-white hover:opacity-80 transition-opacity"
+        >
+          Flizen
+        </Link>
         <div className="hidden md:flex gap-gutter items-center ml-8">
           <Link
             to="/trips"
